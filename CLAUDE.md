@@ -10,8 +10,19 @@ Since 2026-12-18 the home page (`/` and `/ro/`) sends visitors to the company si
 `https://sqaa.eu/` for Romanian and `https://sqaa.eu/en/` otherwise. The inline script at
 the end of `<head>` in `index.html` does it, only on the `separatio.github.io` hostname, so
 local development still shows the landing page. Blog posts under `/writing` and the CV PDF
-stay here and must keep working by direct link. The script has to stay after the
-spa-github-pages one: a deep link arrives from `404.html` as `/?/writing/...`.
+stay here and must keep working by direct link.
+
+- The script has to stay after the spa-github-pages one: a deep link arrives from
+  `404.html` as `/?/writing/...`.
+- It has to stay an inline, blocking script in `<head>`. That is what stops the app from
+  loading; in the bundle or deferred, the landing page would flash first.
+- Its language rule is a hand copy of `readStoredLang` and `detectPreferredLang` in
+  `src/i18n/useI18n.ts`. Change both together.
+- Links to the home page are plain `<a>`, never react-router `<Link>`: an in-app
+  navigation does not load the page, so the script would not run and the old landing page
+  would show.
+- `bun tools/redirect-test.mjs dist/index.html` (after `bun run build`) runs the script
+  through its cases; run it for `dist/ro/index.html` too.
 
 ## Commands
 

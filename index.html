@@ -124,7 +124,7 @@
       // that script has restored its path.
       ;(function (l) {
         if (l.hostname !== 'separatio.github.io') return
-        var path = l.pathname.replace(/\/+$/, '')
+        var path = l.pathname.replace(/(\/index\.html|\/+)$/, '')
         if (path !== '' && path !== '/ro') return
 
         var lang = path === '/ro' ? 'ro' : null
