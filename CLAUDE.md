@@ -4,6 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal site + blog for Alex Rădulescu. Vite + React 19 + TypeScript SPA, deployed to GitHub Pages.
 
+## The home page redirects
+
+Since 2026-12-18 the home page (`/` and `/ro/`) sends visitors to the company site,
+`https://sqaa.eu/` for Romanian and `https://sqaa.eu/en/` otherwise. The inline script at
+the end of `<head>` in `index.html` does it, only on the `separatio.github.io` hostname, so
+local development still shows the landing page. Blog posts under `/writing` and the CV PDF
+stay here and must keep working by direct link. The script has to stay after the
+spa-github-pages one: a deep link arrives from `404.html` as `/?/writing/...`.
+
 ## Commands
 
 Package manager is **bun** 1.4.4 (never npm, npx, pnpm or yarn) — use `bun run`/`bunx`. Always `bun run build`: a bare `bun build` is bun's own bundler, not this script.
