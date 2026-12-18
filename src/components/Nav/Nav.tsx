@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useId } from 'react'
-import { Link, NavLink } from 'react-router'
+import { NavLink } from 'react-router'
 import { useI18n } from '../../i18n/useI18n'
 import LangSwitch from './LangSwitch'
 import styles from './Nav.module.css'
@@ -100,10 +100,11 @@ function Nav() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label={t.nav.primaryLabel}>
-        {/* Wordmark */}
-        <Link to={path('/')} className={styles.wordmark} onClick={closeMenu}>
+        {/* Wordmark. A plain anchor on purpose: the home page redirects from a
+            script in index.html, which only runs on a full page load. */}
+        <a href={path('/')} className={styles.wordmark} onClick={closeMenu}>
           AR
-        </Link>
+        </a>
 
         {/* Desktop links */}
         <ul className={styles.desktopLinks} role="list">

@@ -116,6 +116,39 @@
         }
       })(window.location)
     </script>
+
+    <script>
+      // The home page lives on the company site now. Blog posts and the CV PDF
+      // stay here. Must run after the script above: a deep link arrives from
+      // 404.html as "/?/writing/...", and only looks like the home page until
+      // that script has restored its path.
+      ;(function (l) {
+        if (l.hostname !== 'separatio.github.io') return
+        var path = l.pathname.replace(/(\/index\.html|\/+)$/, '')
+        if (path !== '' && path !== '/ro') return
+
+        var lang = path === '/ro' ? 'ro' : null
+        if (!lang) {
+          try {
+            lang = localStorage.getItem('lang')
+          } catch (e) {
+            // Storage unavailable: fall through to the browser's languages.
+          }
+        }
+        if (lang !== 'ro' && lang !== 'en') {
+          lang = 'en'
+          var tags = navigator.languages || [navigator.language || '']
+          for (var i = 0; i < tags.length; i++) {
+            var primary = tags[i].toLowerCase().split('-')[0]
+            if (primary === 'ro' || primary === 'en') {
+              lang = primary
+              break
+            }
+          }
+        }
+        l.replace(lang === 'ro' ? 'https://sqaa.eu/' : 'https://sqaa.eu/en/')
+      })(window.location)
+    </script>
   </head>
   <body>
     <div id="root"></div>
